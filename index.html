@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherVerse</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Dynamic Background Layers -->
+    <div id="background-container">
+        <div class="bg-layer bg-gradient"></div>
+        <div class="bg-layer bg-particles"></div>
+        <div class="bg-layer bg-effects"></div>
+    </div>
+
+    <!-- Global Header -->
+    <header class="global-header">
+        <div class="header-content">
+            <h1 class="app-title">WeatherVerse</h1>
+            <div class="header-controls">
+                <div class="search-container">
+                    <input type="text" id="city-search" placeholder="Search city..." />
+                    <button id="location-btn" title="Use my location">📍</button>
+                </div>
+                <div class="control-group">
+                    <button id="sound-toggle" class="icon-btn" title="Toggle sound">🔊</button>
+                    <button id="unit-toggle" class="icon-btn" title="Toggle units">°C</button>
+                    <div id="live-clock" class="live-clock">--:--</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-navigation">
+        <button class="tab-btn active" data-tab="home">🏠 Home</button>
+        <button class="tab-btn" data-tab="journal">📔 Journal</button>
+        <button class="tab-btn" data-tab="globe">🌍 Globe</button>
+        <button class="tab-btn" data-tab="clothing">👔 AI Clothing</button>
+        <button class="tab-btn" data-tab="game">🎮 Game</button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="main-content">
+        <!-- HOME PAGE -->
+        <section id="home-page" class="page-content active">
+            <div class="page-scroll">
+                <!-- Hero Block -->
+                <div class="hero-block">
+                    <div id="loading-spinner" class="spinner">Loading...</div>
+                    <div id="hero-content" class="hero-content hidden">
+                        <h2 id="city-name" class="city-name">--</h2>
+                        <div class="temp-display">
+                            <span id="main-temp" class="main-temp">--</span>
+                            <span class="temp-unit">°</span>
+                        </div>
+                        <div id="weather-icon" class="weather-icon">☀️</div>
+                        <p id="weather-desc" class="weather-desc">--</p>
+                        <div class="weather-details">
+                            <span>Feels like: <strong id="feels-like">--</strong>°</span>
+                            <span>Wind: <strong id="wind-speed">--</strong> km/h</span>
+                            <span>Humidity: <strong id="humidity">--</strong>%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sun Times & Clock -->
+                <div class="info-card sun-times">
+                    <div class="sun-item">
+                        <span class="sun-icon">🌅</span>
+                        <div>
+                            <small>Sunrise</small>
+                            <strong id="sunrise-time">--:--</strong>
+                        </div>
+                    </div>
+                    <div class="sun-item">
+                        <span class="sun-icon">🌇</span>
+                        <div>
+                            <small>Sunset</small>
+                            <strong id="sunset-time">--:--</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wear Tip -->
+                <div class="info-card wear-tip">
+                    <h3>👕 Wear Tip</h3>
+                    <p id="wear-tip-text">Loading suggestions...</p>
+                </div>
+
+                <!-- Hourly Forecast -->
+                <div class="forecast-section">
+                    <h3>Hourly Forecast</h3>
+                    <div id="hourly-forecast" class="hourly-scroll">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- 7-Day Forecast -->
+                <div class="forecast-section">
+                    <h3>7-Day Forecast</h3>
+                    <div id="weekly-forecast" class="weekly-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Air Quality & UV -->
+                <div class="info-card air-quality">
+                    <h3>🌫️ Air Quality & UV Index</h3>
+                    <div id="air-quality-content">
+                        <div class="aqi-bar">
+                            <div id="aqi-level" class="aqi-level"></div>
+                        </div>
+                        <p id="aqi-text">--</p>
+                        <div class="uv-info">
+                            <span>UV Index: <strong id="uv-index">--</strong></span>
+                            <p id="uv-advice">--</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comfort Index -->
+                <div class="info-card comfort-index">
+                    <h3>💨 Comfort Index</h3>
+                    <p id="comfort-text">--</p>
+                </div>
+
+                <!-- Activity Chips -->
+                <div class="info-card activities">
+                    <h3>🏃 Activity Ratings</h3>
+                    <div id="activity-chips" class="activity-chips">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Mini Map -->
+                <div class="info-card mini-map">
+                    <h3>📍 Location</h3>
+                    <div class="map-placeholder">
+                        <p>Map view</p>
+                        <button id="open-globe-btn" class="cta-btn">Open in Globe</button>
+                    </div>
+                </div>
+
+                <!-- Fun Facts -->
+                <div class="info-card fun-facts">
+                    <h3>🌤️ Weather Fun Facts</h3>
+                    <p id="fun-fact">Did you know? The highest temperature ever recorded on Earth was 56.7°C in Death Valley, California.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOURNAL PAGE -->
+        <section id="journal-page" class="page-content">
+            <div class="page-scroll">
+                <div class="journal-header">
+                    <h2>📔 Weather Journal</h2>
+                    <div class="streak-counter">
+                        <span>🌟 Streak: <strong id="journal-streak">0</strong> days</span>
+                    </div>
+                </div>
+
+                <!-- Current Weather Summary -->
+                <div class="info-card journal-weather">
+                    <h3>Today's Weather</h3>
+                    <div id="journal-weather-summary">
+                        <p id="journal-current">--</p>
+                    </div>
+                </div>
+
+                <!-- Entry Composer -->
+                <div class="info-card journal-composer">
+                    <h3>New Entry</h3>
+                    <div class="mood-picker">
+                        <button class="mood-btn" data-mood="🙂">🙂</button>
+                        <button class="mood-btn" data-mood="😐">😐</button>
+                        <button class="mood-btn" data-mood="🙁">🙁</button>
+                        <button class="mood-btn" data-mood="😊">😊</button>
+                        <button class="mood-btn" data-mood="😢">😢</button>
+                    </div>
+                    <div class="tag-chips">
+                        <button class="tag-chip" data-tag="Work">Work</button>
+                        <button class="tag-chip" data-tag="Travel">Travel</button>
+                        <button class="tag-chip" data-tag="Exercise">Exercise</button>
+                        <button class="tag-chip" data-tag="Relax">Relax</button>
+                    </div>
+                    <textarea id="journal-text" placeholder="How's the weather making you feel today?"></textarea>
+                    <div class="composer-actions">
+                        <button id="prompt-btn" class="secondary-btn">💡 Prompt Me</button>
+                        <button id="save-entry-btn" class="cta-btn">Save Entry</button>
+                    </div>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="journal-filters">
+                    <select id="mood-filter">
+                        <option value="">All Moods</option>
+                        <option value="🙂">🙂 Happy</option>
+                        <option value="😐">😐 Neutral</option>
+                        <option value="🙁">🙁 Sad</option>
+                    </select>
+                    <select id="condition-filter">
+                        <option value="">All Conditions</option>
+                        <option value="Clear">Clear</option>
+                        <option value="Clouds">Clouds</option>
+                        <option value="Rain">Rain</option>
+                        <option value="Snow">Snow</option>
+                    </select>
+                    <button id="export-journal-btn" class="secondary-btn">📥 Export</button>
+                </div>
+
+                <!-- Timeline -->
+                <div id="journal-timeline" class="journal-timeline">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- GLOBE PAGE -->
+        <section id="globe-page" class="page-content">
+            <div class="page-scroll">
+                <div class="globe-header">
+                    <h2>🌍 Interactive Weather Globe</h2>
+                    <button id="tour-mode-btn" class="cta-btn">✈️ Start Tour</button>
+                </div>
+
+                <!-- Globe Container -->
+                <div id="globe-container" class="globe-container">
+                    <canvas id="globe-canvas"></canvas>
+                    <div id="globe-popup" class="globe-popup hidden">
+                        <h4 id="popup-city">--</h4>
+                        <p id="popup-weather">--</p>
+                        <p id="popup-time">--</p>
+                        <button id="popup-close">×</button>
+                    </div>
+                </div>
+
+                <!-- Pinned Locations -->
+                <div class="info-card pinned-locations">
+                    <h3>📌 Pinned Locations</h3>
+                    <div id="pinned-list" class="pinned-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Time Belt -->
+                <div class="info-card time-belt">
+                    <h3>🕐 World Time Belt</h3>
+                    <div id="time-belt" class="time-belt-scroll">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI CLOTHING PAGE -->
+        <section id="clothing-page" class="page-content">
+            <div class="page-scroll">
+                <div class="clothing-header">
+                    <h2>👔 AI Outfit Advisor</h2>
+                </div>
+
+                <!-- Weather Summary -->
+                <div class="info-card clothing-weather">
+                    <h3>Current Conditions</h3>
+                    <div id="clothing-weather-summary">
+                        <p id="clothing-current">--</p>
+                    </div>
+                </div>
+
+                
+
+                <!-- Outfit Suggestions -->
+                <div id="outfit-container" class="outfit-container">
+                    <div class="outfit-section">
+                        <h3>👕 Top</h3>
+                        <p id="outfit-top">--</p>
+                    </div>
+                    <div class="outfit-section">
+                        <h3>👖 Bottom</h3>
+                        <p id="outfit-bottom">--</p>
+                    </div>
+                    <div class="outfit-section">
+                        <h3>👟 Footwear</h3>
+                        <p id="outfit-footwear">--</p>
+                    </div>
+                    <div class="outfit-section">
+                        <h3>🎒 Accessories</h3>
+                        <p id="outfit-accessories">--</p>
+                    </div>
+                    <div class="outfit-section">
+                        <h3>🌂 Carry Items</h3>
+                        <p id="outfit-carry">--</p>
+                    </div>
+                </div>
+
+                <!-- Extra Tips -->
+                <div class="info-card extra-tips">
+                    <h3>💡 Extra Tips</h3>
+                    <div id="extra-tips">
+                        <p><strong>Laundry Tip:</strong> <span id="laundry-tip">--</span></p>
+                        <p><strong>Color Palette:</strong> <span id="color-palette">--</span></p>
+                        <p><strong>Wardrobe Checklist:</strong> <span id="wardrobe-checklist">--</span></p>
+                    </div>
+                </div>
+
+               
+            </div>
+        </section>
+
+        <!-- GAME PAGE -->
+        <section id="game-page" class="page-content">
+            <div class="page-scroll">
+                <div class="game-header">
+                    <h2>🎮 Rain Catcher</h2>
+                    <div class="game-stats">
+                        <span>Score: <strong id="game-score">0</strong></span>
+                        <span>Time: <strong id="game-timer">30</strong>s</span>
+                        <span>High Score: <strong id="high-score">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Difficulty Selector -->
+                <div class="info-card difficulty-selector">
+                    <h3>⚙️ Difficulty</h3>
+                    <select id="difficulty-select">
+                        <option value="easy">Easy (Calm)</option>
+                        <option value="medium" selected>Medium (Breezy)</option>
+                        <option value="hard">Hard (Windy)</option>
+                    </select>
+                </div>
+
+                <!-- Game Canvas -->
+                <div class="game-container">
+                    <canvas id="game-canvas" width="800" height="600"></canvas>
+                    <div id="game-overlay" class="game-overlay">
+                        <h3>Catch the Raindrops!</h3>
+                        <p>Use ← → arrow keys to move the umbrella</p>
+                        <button id="start-game-btn" class="cta-btn">Start Game</button>
+                    </div>
+                </div>
+
+                <!-- Trivia Cards -->
+                <div class="info-card trivia-section">
+                    <h3>🌧️ Weather Trivia</h3>
+                    <div id="trivia-cards" class="trivia-cards">
+                        <div class="trivia-card">
+                            <p><strong>Q:</strong> What is the fastest wind speed ever recorded?</p>
+                            <p><strong>A:</strong> 408 km/h during Tropical Cyclone Olivia in 1996</p>
+                        </div>
+                        <div class="trivia-card">
+                            <p><strong>Q:</strong> How many water droplets make up a typical cloud?</p>
+                            <p><strong>A:</strong> About 100 million droplets per cubic meter</p>
+                        </div>
+                        <div class="trivia-card">
+                            <p><strong>Q:</strong> What's the wettest place on Earth?</p>
+                            <p><strong>A:</strong> Mawsynram, India with 11,871mm annual rainfall</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Audio Elements (Hidden) -->
+    <audio id="weather-sound" preload="auto"></audio>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="./config.js"></script>
+    <script src="./journal.js"></script>
+    <script src="./globe.js"></script>
+    <script src="./clothingAI.js"></script>
+    <script src="./game.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>
